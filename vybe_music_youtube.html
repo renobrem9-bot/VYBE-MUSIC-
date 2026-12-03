@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b0a"><title>VYBE MUSIC</title>
+<style>
+:root{--bg:#090b0a;--panel:#111512;--panel2:#191f1a;--line:#293229;--muted:#9ba79b;--text:#f4f7f3;--lime:#c5ff67}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}header{height:66px;display:flex;align-items:center;padding:0 22px;border-bottom:1px solid var(--line);gap:12px;position:sticky;top:0;background:#090b0af2;backdrop-filter:blur(14px);z-index:5}
+.logo{width:34px;height:34px;border-radius:11px;background:var(--lime);color:#11170b;display:grid;place-items:center;font-size:21px;font-weight:900}.brand{font-weight:900;letter-spacing:1.4px}.brand span{color:var(--lime)}.header-right{margin-left:auto;color:var(--muted);font-size:12px}
+.wrap{max-width:1050px;margin:0 auto;padding:22px 18px 150px}.searchrow{display:flex;gap:9px;margin:7px 0 22px}.searchbox{flex:1;position:relative}.searchbox b{position:absolute;left:15px;top:11px;color:#aab4a8;font-size:18px}.searchbox input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px 15px 13px 43px;color:white;outline:none}.searchbox input:focus{border-color:var(--lime)}.searchbtn,.keybtn{border:0;border-radius:12px;padding:0 18px;background:var(--lime);color:#11170b;font-weight:800}.keybtn{background:#202820;color:#e5eddf;border:1px solid #354035;padding:10px 13px;font-size:12px}
+.player-card{background:linear-gradient(135deg,#172018,#101511 70%);border:1px solid #2d3a2d;border-radius:19px;padding:17px;margin-bottom:18px}.nowlabel{font-size:11px;letter-spacing:1.6px;color:var(--lime);font-weight:800;margin-bottom:12px}.nowtop{display:flex;gap:16px;align-items:center}.thumb{width:82px;height:82px;flex-shrink:0;border-radius:12px;object-fit:cover;background:#293329}.songmeta{min-width:0}.songmeta h2{font-size:19px;margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.songmeta p{margin:0;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:7px;margin:17px 0 10px}.tab{background:transparent;border:1px solid var(--line);color:#b9c3b7;padding:8px 14px;border-radius:20px;font-size:12px}.tab.active{background:var(--lime);color:#11170b;border-color:var(--lime);font-weight:800}
+#playerFrame{width:100%;aspect-ratio:16/9;background:#050605;border-radius:13px;overflow:hidden;display:none}#playerFrame iframe{width:100%;height:100%;border:0}
+.lyrics{display:none;min-height:130px;background:#0c100d;border:1px solid var(--line);border-radius:13px;padding:20px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+.queuecontrols{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}.modebuttons{display:flex;gap:6px;flex-wrap:wrap}.mode{background:#202820;border:1px solid #354035;color:#d4ddd1;border-radius:20px;padding:8px 12px;font-size:11px}.mode.active{color:var(--lime);border-color:#829c54}.actions{display:flex;gap:7px}.action{background:transparent;border:1px solid var(--line);color:#d7e0d5;border-radius:20px;padding:8px 12px;font-size:12px}.action:hover,.mode:hover{border-color:var(--lime)}
+.welcome{padding:24px 3px 17px}.welcome h1{font-size:clamp(25px,5vw,36px);margin:0 0 8px}.welcome p{color:var(--muted);font-size:13px;line-height:1.7;margin:0;max-width:650px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:19px 0 10px}.sectionhead h3{font-size:16px;margin:0}.hint{color:var(--muted);font-size:11px}
+.results{display:grid;gap:7px}.result{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid #202820;padding:9px;border-radius:12px}.result img{width:58px;height:44px;object-fit:cover;border-radius:7px;background:#273027}.rmeta{min-width:0;flex:1}.rmeta strong{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rmeta small{font-size:11px;color:var(--muted)}.play{background:var(--lime);border:0;color:#11170b;border-radius:20px;padding:8px 13px;font-size:11px;font-weight:850}.empty{color:var(--muted);padding:22px;text-align:center;font-size:13px;background:var(--panel);border-radius:12px}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:15px}.listbox{background:var(--panel);border:1px solid #202820;border-radius:14px;padding:14px;min-width:0}.listbox h3{font-size:14px;margin:0 0 10px}.minirow{display:flex;gap:9px;align-items:center;padding:8px 0;border-top:1px solid #252d25}.minirow img{width:44px;height:34px;object-fit:cover;border-radius:5px}.minirow div{min-width:0;flex:1}.minirow strong{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.minirow small{font-size:10px;color:var(--muted)}.minirow button{background:none;color:var(--lime);border:0;font-size:12px}
+footer{color:#667064;text-align:center;font-size:10px;padding:25px 0}
+dialog{background:#121713;color:var(--text);border:1px solid #354035;border-radius:17px;width:min(440px,calc(100% - 30px));padding:20px}dialog::backdrop{background:#000b}dialog h3{margin:0 0 8px}dialog p{font-size:12px;color:var(--muted);line-height:1.6}dialog input{width:100%;padding:12px;background:#080b09;color:white;border:1px solid var(--line);border-radius:10px;margin:9px 0 13px;outline:none}.dialogactions{display:flex;justify-content:flex-end;gap:8px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0d110ef2;border-top:1px solid var(--line);padding:10px 16px;color:#aeb8ab;font-size:11px;text-align:center;backdrop-filter:blur(12px);z-index:4}
+@media(max-width:600px){header{padding:0 14px}.header-right{display:none}.wrap{padding:14px 12px 130px}.searchbtn{padding:0 13px}.player-card{padding:12px}.thumb{width:65px;height:65px}.songmeta h2{font-size:16px}.lists{grid-template-columns:1fr}.queuecontrols{align-items:flex-start}.modebuttons{width:100%}.action{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="logo">♫</div><div class="brand">VYBE <span>MUSIC</span></div><div class="header-right">YOUR MUSIC SPACE</div><button class="keybtn" id="openSettings">API KEY</button></header>
+<div class="wrap">
+ <div class="searchrow"><div class="searchbox"><b>⌕</b><input id="query" placeholder="Cari lagu, album, atau artis..." autocomplete="off"></div><button class="searchbtn" id="searchBtn">Cari</button></div>
+ <section class="player-card">
+  <div class="nowlabel">SEDANG DIPUTAR</div>
+  <div class="nowtop"><img class="thumb" id="currentThumb" alt="" src="https://placehold.co/160x160/263326/c5ff67?text=VYBE"><div class="songmeta"><h2 id="currentTitle">Belum ada lagu dipilih</h2><p id="currentArtist">Cari musik YouTube untuk memulai</p></div></div>
+  <div class="tabs"><button class="tab active" data-tab="video">Audio / Video</button><button class="tab" data-tab="lyrics">Lirik</button></div>
+  <div id="playerFrame"></div><div class="lyrics" id="lyrics">Lirik belum tersedia untuk lagu ini.<br>Fitur lirik tersinkronisasi memerlukan penyedia lirik berlisensi.</div>
+  <div class="queuecontrols"><div class="modebuttons"><button class="mode active" id="ordered">Berurutan</button><button class="mode" id="shuffle">Acak</button><button class="mode" id="repeat">Ulang lagu</button></div><div class="actions"><button class="action" id="like">♡ Suka</button><button class="action" id="next">Berikutnya ↠</button></div></div>
+ </section>
+ <section class="welcome"><h1>Selamat datang di VYBE MUSIC</h1><p>Temukan musik dan putar video YouTube langsung di halaman ini. Cari lagu, artis, dan video musik, susun antrean, simpan favorit, serta lihat riwayat pemutaran.</p></section>
+ <div class="sectionhead"><h3>Hasil pencarian</h3><span class="hint" id="resultCount">Cari lagu untuk mulai</span></div>
+ <div class="results" id="results"><div class="empty">Masukkan judul lagu atau nama artis di kolom pencarian.</div></div>
+ <div class="sectionhead"><h3>Koleksi kamu</h3><span class="hint">Tersimpan di perangkat ini</span></div>
+ <div class="lists"><div class="listbox"><h3>♡ Lagu disukai</h3><div id="favorites"><div class="hint">Belum ada lagu favorit.</div></div></div><div class="listbox"><h3>◷ Riwayat putar</h3><div id="history"><div class="hint">Belum ada riwayat.</div></div></div></div>
+ <footer>VYBE MUSIC bukan produk resmi YouTube atau YouTube Music. Konten YouTube ditampilkan melalui pemutar resmi.</footer>
+</div>
+<div class="bottom">Gunakan API key YouTube Data API v3 milikmu. Pemutaran YouTube memerlukan koneksi internet.</div>
+<dialog id="settings"><h3>Hubungkan YouTube API</h3><p>Masukkan YouTube Data API v3 key dari Google Cloud Console. Untuk keamanan, batasi key berdasarkan alamat website (HTTP referrer) dan aktifkan hanya YouTube Data API v3.</p><input id="apiKey" type="password" placeholder="Masukkan API key"><div class="dialogactions"><button class="action" id="cancelSettings">Batal</button><button class="searchbtn" id="saveKey">Simpan</button></div></dialog>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+let API_KEY=sessionStorage.getItem('vybe_yt_key')||'',player=null,ready=false,queue=[],queueIndex=-1,mode='ordered',current=null,favorites=JSON.parse(localStorage.getItem('vybe_favs')||'[]'),history=JSON.parse(localStorage.getItem('vybe_history')||'[]');
+const $=id=>document.getElementById(id);
+function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showSettings(){$('apiKey').value=API_KEY;$('settings').showModal()}
+$('openSettings').onclick=showSettings;$('cancelSettings').onclick=()=>$('settings').close();
+$('saveKey').onclick=()=>{API_KEY=$('apiKey').value.trim();if(API_KEY)sessionStorage.setItem('vybe_yt_key',API_KEY);else sessionStorage.removeItem('vybe_yt_key');$('settings').close();toast(API_KEY?'API key disiapkan':'API key dikosongkan')};
+function toast(s){$('resultCount').textContent=s;setTimeout(()=>$('resultCount').textContent='Cari lagu untuk mulai',2600)}
+window.onYouTubeIframeAPIReady=function(){player=new YT.Player('playerFrame',{height:'390',width:'640',videoId:'',playerVars:{playsinline:1,rel:0},events:{onReady:()=>ready=true,onStateChange:onPlayerState}})};
+function onPlayerState(e){if(e.data===YT.PlayerState.ENDED){if(mode==='repeat'){player.seekTo(0,true);player.playVideo()}else playNext()}}
+function setTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('playerFrame').style.display=tab==='video'?'block':'none';$('lyrics').style.display=tab==='lyrics'?'block':'none'}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function renderList(id,arr,allowRemove=false){$(id).innerHTML=arr.length?arr.map(v=>`<div class="minirow"><img src="${safe(v.thumb)}"><div><strong>${safe(v.title)}</strong><small>${safe(v.artist)}</small></div><button data-id="${safe(v.id)}" class="mini-play">▶</button></div>`).join(''):'<div class="hint">Belum ada lagu.</div>';$(id).querySelectorAll('.mini-play').forEach(b=>b.onclick=()=>{let item=arr.find(x=>x.id===b.dataset.id);if(item)playItem(item)})}
+function renderCollections(){renderList('favorites',favorites);renderList('history',history.slice(0,8))}
+async function search(){let q=$('query').value.trim();if(!q)return toast('Masukkan judul lagu dulu');if(!API_KEY){showSettings();toast('Masukkan API key terlebih dahulu');return}
+$('results').innerHTML='<div class="empty">Sedang mencari di YouTube…</div>';
+try{let u=new URL('https://www.googleapis.com/youtube/v3/search');u.search=new URLSearchParams({part:'snippet',q,type:'video',videoCategoryId:'10',maxResults:'12',key:API_KEY}).toString();let r=await fetch(u);let data=await r.json();if(!r.ok)throw Error(data.error?.message||'Gagal mencari');let items=(data.items||[]).filter(x=>x.id?.videoId).map(x=>({id:x.id.videoId,title:x.snippet.title,artist:x.snippet.channelTitle,thumb:x.snippet.thumbnails?.medium?.url||x.snippet.thumbnails?.default?.url}));queue=items;queueIndex=-1;$('resultCount').textContent=items.length+' hasil';$('results').innerHTML=items.length?items.map((x,i)=>`<div class="result"><img src="${safe(x.thumb)}"><div class="rmeta"><strong>${safe(x.title)}</strong><small>${safe(x.artist)} · YouTube</small></div><button class="play" data-index="${i}">PUTAR</button></div>`).join(''):'<div class="empty">Tidak ada hasil ditemukan.</div>';$('results').querySelectorAll('.play').forEach(b=>b.onclick=()=>{queueIndex=+b.dataset.index;playItem(queue[queueIndex])})}catch(e){$('results').innerHTML='<div class="empty">Pencarian gagal: '+safe(e.message)+'. Periksa API key, kuota, dan pengaturan Google Cloud.</div>'}}
+$('searchBtn').onclick=search;$('query').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+function playItem(item){current=item;$('currentTitle').textContent=item.title;$('currentArtist').textContent=item.artist;$('currentThumb').src=item.thumb;setTab('video');if(!player||!ready){toast('Pemutar sedang disiapkan, coba lagi sebentar');return}player.loadVideoById(item.id);history=[item,...history.filter(x=>x.id!==item.id)].slice(0,20);localStorage.setItem('vybe_history',JSON.stringify(history));renderCollections();$('like').textContent=favorites.some(x=>x.id===item.id)?'♥ Disukai':'♡ Suka'}
+function playNext(){if(!queue.length)return;if(mode==='repeat'&&current){playItem(current);return}if(mode==='shuffle')queueIndex=Math.floor(Math.random()*queue.length);else queueIndex=(queueIndex+1)%queue.length;playItem(queue[queueIndex])}
+$('next').onclick=playNext;$('ordered').onclick=()=>setMode('ordered');$('shuffle').onclick=()=>setMode('shuffle');$('repeat').onclick=()=>setMode('repeat');
+function setMode(m){mode=m;[['ordered','ordered'],['shuffle','shuffle'],['repeat','repeat']].forEach(([id,v])=>$(id).classList.toggle('active',m===v))}
+$('like').onclick=()=>{if(!current)return;let exists=favorites.some(x=>x.id===current.id);favorites=exists?favorites.filter(x=>x.id!==current.id):[current,...favorites].slice(0,100);localStorage.setItem('vybe_favs',JSON.stringify(favorites));$('like').textContent=exists?'♡ Suka':'♥ Disukai';renderCollections()};
+renderCollections();
+</script>
+</body></html>
